@@ -1,0 +1,78 @@
+<xml>
+    <include name="${HXCPP}/build-tool/BuildCommon.xml"/>
+    
+    <set name="mobile" value="1" if="ios"/>
+    <set name="mobile" value="1" if="android"/>
+    <set name="mobile" value="1" if="blackberry"/>
+    
+    <files id="common">
+        <compilerflag value="-I."/>
+        <compilerflag value="-I./box2d/include"/>
+        <compilerflag value="-I./box2d/src"/>
+        
+        <file name="common/ExternalInterface.cpp"/>
+        
+        <file name="box2d/src/collision/b2_broad_phase.cpp"/>
+        <file name="box2d/src/collision/b2_chain_shape.cpp"/>
+        <file name="box2d/src/collision/b2_circle_shape.cpp"/>
+        <file name="box2d/src/collision/b2_collide_circle.cpp"/>
+        <file name="box2d/src/collision/b2_collide_edge.cpp"/>
+        <file name="box2d/src/collision/b2_collide_polygon.cpp"/>
+        <file name="box2d/src/collision/b2_collision.cpp"/>
+        <file name="box2d/src/collision/b2_distance.cpp"/>
+        <file name="box2d/src/collision/b2_dynamic_tree.cpp"/>
+        <file name="box2d/src/collision/b2_edge_shape.cpp"/>
+        <file name="box2d/src/collision/b2_polygon_shape.cpp"/>
+        <file name="box2d/src/collision/b2_time_of_impact.cpp"/>
+        <file name="box2d/src/common/b2_block_allocator.cpp"/>
+        <file name="box2d/src/common/b2_draw.cpp"/>
+        <file name="box2d/src/common/b2_math.cpp"/>
+        <file name="box2d/src/common/b2_settings.cpp"/>
+        <file name="box2d/src/common/b2_stack_allocator.cpp"/>
+        <file name="box2d/src/common/b2_timer.cpp"/>
+        <file name="box2d/src/dynamics/b2_body.cpp"/>
+        <file name="box2d/src/dynamics/b2_chain_circle_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_chain_polygon_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_circle_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_contact_manager.cpp"/>
+        <file name="box2d/src/dynamics/b2_contact_solver.cpp"/>
+        <file name="box2d/src/dynamics/b2_distance_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_edge_circle_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_edge_polygon_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_fixture.cpp"/>
+        <file name="box2d/src/dynamics/b2_friction_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_gear_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_island.cpp"/>
+        <file name="box2d/src/dynamics/b2_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_motor_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_mouse_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_polygon_circle_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_polygon_contact.cpp"/>
+        <file name="box2d/src/dynamics/b2_prismatic_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_pulley_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_revolute_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_weld_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_wheel_joint.cpp"/>
+        <file name="box2d/src/dynamics/b2_world.cpp"/>
+        <file name="box2d/src/dynamics/b2_world_callbacks.cpp"/>
+        <file name="box2d/src/rope/b2_rope.cpp"/>
+    </files>
+    
+    <set name="SLIBEXT" value=".lib" if="windows"/>
+    <set name="SLIBEXT" value=".a" unless="windows"/>
+    <set name="LIBPREFIX" value="" if="windows"/>
+    <set name="LIBPREFIX" value="lib" unless="windows"/>
+    <set name="LIBEXTRA" value=".${MSVC_VER}" if="windows"/>
+    <set name="LIBEXTRA" value="" unless="windows"/>
+    
+<target id="NDLL" output="${LIBPREFIX}box2d" tool="linker" toolid="dll">
+    <outdir name="../ndll/${BINDIR}"/>
+    <ext value=".ndll"/>
+    <files id="common"/>
+</target>
+    
+    <target id="default">
+        <target id="NDLL"/>
+    </target>
+</xml>

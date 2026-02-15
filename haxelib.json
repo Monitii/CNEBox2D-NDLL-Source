@@ -1,0 +1,9 @@
+{
+    "name": "box2d-ndll",
+    "url": "https://monitii.github.io/CNE-BOX2DSITE/",
+    "license": "MIT",
+    "description": "Box2D NDLL for Codename Engine",
+    "version": "1.0.0",
+    "releasenote": "Initial release",
+    "contributors": ["Garret"]
+}
